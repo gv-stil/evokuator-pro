@@ -67,7 +67,6 @@ body{color:#24362c}
 h1,h2,h3,.card h3,.video-label{color:#173f32}
 p,.lead,.card p,.note,.pricecard span{color:#34483b}
 .kicker{color:#315b43}
-.pill{background:#f5e8b3;color:#173f32;border:1px solid rgba(23,63,50,.12);font-weight:900}
 .btn,.arrow{background-image:url("assets/button-bg.webp");background-size:cover;background-position:center;color:#173f32;border:1px solid rgba(23,63,50,.16)}
 .btn:hover,.arrow:hover{filter:brightness(.96);color:#102d23}
 
@@ -103,17 +102,237 @@ p,.lead,.card p,.note,.pricecard span{color:#34483b}
 .coverage-map img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 @media(max-width:600px){.coverage-map{border-radius:14px}.coverage-map img{aspect-ratio:4/3;object-fit:cover}}
 
+
+
+/* Client revision — readability, mobile navigation, equipment and compact cookie notice */
+:root{--ink:#1d3026;--muted:#30483a;--green:#12392c;--green2:#294f3b}
+body{color:#1d3026}
+h1,h2,h3,.card h3,.step h3,.review-head{color:#12392c}
+p,.lead,.card p,.step p,.price-line,.note,.pricecard span,.equipment-item-cabin span,.cookie-copy p{color:#263d30}
+.eyebrow,.kicker{color:#294f3b;font-size:14px}
+.hero p{font-size:20px;color:#263d30}
+.price-line{font-size:17px}
+.lead{font-size:19px}
+.card p{font-size:16px}
+.step p{font-size:15px}
+.equipment-item-cabin div{font-size:15px;line-height:1.35}
+.equipment-item-cabin span{font-size:13px}
+.video-label{font-size:15px;color:#12392c}
+.note{font-size:18px!important;color:#12392c!important}
+h1,h2,h3{color:#12392c}
+/* Make the vehicle visible through the hero text panel while retaining contrast. */
+.heropanel{background:rgba(248,249,245,.76);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.mobile-menu-toggle{display:none;border:1px solid rgba(255,255,255,.55);border-radius:10px;background:rgba(18,57,44,.45);color:#fff;font:800 13px/1 Manrope,Arial,sans-serif;padding:10px 12px;cursor:pointer}
+@media(max-width:600px){
+ .topbar{padding:13px 0;background:linear-gradient(180deg,rgba(8,28,21,.24),transparent)}
+ .nav{position:relative;justify-content:space-between;gap:8px}
+ .brand{font-size:15px;letter-spacing:-.4px;white-space:nowrap}
+ .navright{display:none!important}
+ .mobile-menu-toggle{display:inline-flex;align-items:center;gap:8px;flex-shrink:0}
+ .navlinks{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;z-index:30;flex-direction:column;gap:0;padding:7px;background:rgba(18,57,44,.97);border:1px solid rgba(255,255,255,.18);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+ .navlinks.is-open{display:flex}
+ .navlinks a{padding:12px 13px;font-size:15px;color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+ .navlinks a:last-child{border-bottom:0}
+ .heropanel{background:rgba(248,249,245,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+ .hero p{font-size:18px;color:#263d30}
+ .eyebrow,.kicker{font-size:14px}
+ .price-line{font-size:15px;color:#263d30}
+ .lead{font-size:17px;color:#263d30}
+ .card p{font-size:14px;color:#263d30}
+ .step p{font-size:14px;color:#263d30}
+ .equipment-list{grid-template-columns:1fr;gap:12px}
+ .equipment-item-cabin{min-height:116px;padding:12px;gap:14px}
+ .equipment-item-cabin img{width:86px;height:86px;flex:0 0 86px}
+ .equipment-item-cabin div{font-size:16px;line-height:1.35}
+ .equipment-item-cabin span{font-size:14px;color:#263d30}
+ .cookie-banner{left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom));transform:none;width:auto;display:flex;align-items:center;gap:6px;padding:5px 7px;border-radius:10px;min-height:44px}
+ .cookie-copy{flex:1;min-width:0}
+ .cookie-copy strong{font-size:10px;line-height:1.15;margin:0;color:#12392c;white-space:nowrap}
+ .cookie-copy p{display:none}
+ .cookie-actions{display:flex;gap:5px;flex-shrink:0;margin:0}
+ .cookie-actions button{font-size:10px;line-height:1;padding:7px 7px;min-height:34px;border-radius:7px;white-space:nowrap}
+}
+
+
+/* Facts pills use the exact same yellow textured image and treatment as the main CTA buttons */
+.facts .pill{
+  background-image:url("assets/button-bg.webp") !important;
+  background-size:cover !important;
+  background-position:center !important;
+  color:#173f32 !important;
+  border:1px solid rgba(91,80,13,.28) !important;
+  box-shadow:0 3px 12px rgba(48,58,30,.12);
+  font-size:15px!important;
+  font-weight:900!important;
+}
+
+
+
+/* GV final responsive adaptation — preserve approved desktop visual design */
+:root{
+  --ink:#1d3026;
+  --muted:#263d30;
+  --green:#12392c;
+  --green2:#294f3b;
+}
+html{scroll-padding-top:82px}
+body{font-size:16px;color:#1d3026}
+p,.lead,.card p,.step p,.note,.pricecard span{color:#263d30}
+.topbar{z-index:40}
+.navlinks a{scroll-margin-top:90px}
+.facts .pill{
+  background-color:#f6df68 !important;
+  background-image:url("assets/button-bg.webp") !important;
+  background-size:cover !important;
+  background-position:center !important;
+  color:#173f32 !important;
+  -webkit-text-fill-color:#173f32 !important;
+  border:1px solid rgba(91,80,13,.28) !important;
+  box-shadow:0 3px 12px rgba(48,58,30,.12);
+}
+.btn,.maxlink,.mobilebar a,.cookie-actions button,.arrow{
+  background-image:url("assets/button-bg.webp") !important;
+  background-size:cover !important;
+  background-position:center !important;
+  background-color:#f6df68 !important;
+  color:#173f32 !important;
+  -webkit-text-fill-color:#173f32 !important;
+}
+.cookie-banner{z-index:100}
+.mobile-menu-toggle{color:#fff !important}
+@media(max-width:900px){
+  .wrap{width:min(100% - 40px,760px)}
+  .navlinks{gap:16px}
+  .heropanel{width:min(590px,78%)}
+  .equipment{grid-template-columns:1fr;gap:26px}
+  .equipment-photo img{height:360px}
+  .equipment-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reviews-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  html,body{max-width:100%;overflow-x:hidden}
+  .wrap{width:calc(100% - 32px)}
+  .topbar{padding:12px 0;background:linear-gradient(180deg,rgba(8,28,21,.28),transparent)}
+  .nav{gap:8px;align-items:center}
+  .brand{font-size:clamp(13px,3.8vw,16px);white-space:nowrap}
+  .mobile-menu-toggle{font-size:14px;padding:11px 12px;min-height:42px}
+  .navlinks{top:calc(100% + 8px);max-height:70vh;overflow-y:auto}
+  .hero{min-height:0;align-items:flex-end;padding:112px 0 42px}
+  .heroimg{object-position:58% center}
+  .hero:before{background:linear-gradient(0deg,rgba(8,28,21,.40),rgba(8,28,21,.06) 82%)}
+  .hero .wrap{padding:0}
+  .heropanel{
+    width:100%;
+    padding:25px 22px;
+    background:rgba(248,249,245,.76);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+  }
+  .eyebrow,.kicker{font-size:14px;line-height:1.45;color:#294f3b}
+  h1{font-size:clamp(38px,10vw,46px);line-height:1.02;letter-spacing:-1.7px;color:#12392c}
+  h2{font-size:clamp(30px,8vw,36px);line-height:1.08;color:#12392c}
+  .hero p{font-size:18px;line-height:1.5;color:#263d30}
+  .price-line{font-size:16px;line-height:1.45;color:#263d30}
+  .actions{gap:10px}
+  .actions .btn{min-height:54px;font-size:16px}
+  .section{padding:54px 0}
+  .sectionhead{margin-bottom:24px}
+  .lead{font-size:17px;line-height:1.55;color:#263d30}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .card{border-radius:15px}
+  .card img{height:clamp(125px,38vw,170px)}
+  .cardbody{padding:13px}
+  .card h3{font-size:16px;line-height:1.25;color:#12392c}
+  .card p{font-size:15px;line-height:1.45;color:#263d30}
+  .facts{gap:8px;margin-top:18px}
+  .facts .pill{font-size:14px !important;padding:9px 12px}
+  .equipment{grid-template-columns:1fr;gap:20px}
+  .equipment-photo img{height:250px}
+  .equipment-list{grid-template-columns:1fr;gap:11px;margin-top:20px}
+  .equipment-item-cabin{
+    min-height:122px;
+    padding:13px;
+    gap:14px;
+    border-radius:15px;
+  }
+  .equipment-item-cabin img{width:94px;height:94px;flex:0 0 94px}
+  .equipment-item-cabin div{font-size:16px;line-height:1.35;color:#1d3026}
+  .equipment-item-cabin span{font-size:15px;line-height:1.4;color:#263d30}
+  .coverage-map{border-radius:14px}
+  .coverage-map img{aspect-ratio:4/3;object-fit:cover}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .step{padding:15px;border-radius:15px}
+  .step b{font-size:25px}
+  .step h3{font-size:16px;line-height:1.3}
+  .step p{font-size:15px;line-height:1.48;color:#263d30}
+  .gallery{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:3px 2px 14px}
+  .gallery img{flex:0 0 78vw;width:78vw;height:210px;scroll-snap-align:start}
+  .carousel-rail{gap:12px}
+  .carousel-rail>div,.videos.carousel-rail>.video-card{flex:0 0 82vw}
+  .videos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+  .video-card video{aspect-ratio:16/9}
+  .video-label{font-size:16px;line-height:1.4;color:#12392c}
+  .pricing{grid-template-columns:1fr 1fr;gap:10px}
+  .pricecard{padding:16px}
+  .pricecard span{font-size:15px;line-height:1.4}
+  .pricecard strong{font-size:clamp(25px,7vw,32px)}
+  .note{font-size:16px !important;line-height:1.5}
+  .reviews-grid{grid-template-columns:1fr;gap:12px}
+  .review-card{padding:16px}
+  .review-card p{font-size:15px;line-height:1.5}
+  .review-cta{padding:19px}
+  .review-cta h3{font-size:18px}
+  .review-cta p{font-size:15px}
+  .review-cta .btn{min-height:48px}
+  .contact{padding:52px 0 90px}
+  .contact h2{font-size:30px}
+  .contact p{font-size:16px;line-height:1.5}
+  .contactphone{font-size:clamp(21px,6vw,27px)}
+  .footer{padding-bottom:100px}
+  .mobilebar{
+    display:flex;
+    z-index:90;
+    gap:9px;
+    padding:9px 13px calc(9px + env(safe-area-inset-bottom));
+    background:rgba(247,248,245,.98);
+  }
+  .mobilebar a{
+    min-height:52px;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:900;
+  }
+  /* Compact horizontal cookie strip as requested */
+  .cookie-banner{
+    left:8px;right:8px;bottom:calc(75px + env(safe-area-inset-bottom));
+    transform:none;width:auto;min-height:48px;
+    display:flex;align-items:center;gap:6px;
+    padding:5px 7px;border-radius:10px;
+  }
+  .cookie-copy{flex:1;min-width:0}
+  .cookie-copy strong{font-size:10px;line-height:1.15;margin:0;white-space:nowrap}
+  .cookie-copy p{display:none}
+  .cookie-actions{display:flex;gap:5px;flex-shrink:0;margin:0}
+  .cookie-actions button{flex:0 0 auto;min-height:34px;padding:7px 8px;font-size:10px;line-height:1;border-radius:7px;white-space:nowrap}
+}
+@media(max-width:370px){
+  .brand{font-size:12px}
+  .mobile-menu-toggle{font-size:12px;padding:9px}
+  .steps{grid-template-columns:1fr}
+  .facts .pill{font-size:13px !important}
+}
+
 </style>
 </head>
 <body id="top">
 <header class="topbar"><div class="wrap nav">
   <a class="brand" href="#top">ЭВАКУАТОР АНИКИНПРО</a>
-  <nav class="navlinks"><a href="#services">Услуги</a><a href="#equipment">Оборудование</a><a href="#work">Наша работа</a><a href="#price">Стоимость</a><a href="#reviews">Отзывы</a></nav>
+  <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobileNav">Меню <span aria-hidden="true">☰</span></button><nav class="navlinks" id="mobileNav"><a href="#services">Услуги</a><a href="#equipment">Оборудование</a><a href="#work">Наша работа</a><a href="#price">Стоимость</a><a href="#reviews">Отзывы</a></nav>
   <div class="navright"><a class="phone" href="tel:+79184326727">+7 918 432-67-27</a><a class="maxlink" href="https://max.ru/u/f9LHodD0cOKF-8W7nI6inoknuLYe8nTBc9HiIYf1LjqdWF8iLoh43YllRiE" target="_blank" rel="noopener">Написать в MAX</a></div>
 </div></header>
 <main id="top">
 <section class="hero">
-<img class="heroimg" src="assets/hero.webp" alt="Эвакуатор с красной платформой">
+<img class="heroimg" src="assets/hero.webp" alt="Белый эвакуатор с красной платформой АникинПРО">
 <div class="wrap"><div class="heropanel">
 <div class="eyebrow">Круглосуточная помощь на дороге</div>
 <h1>Эвакуатор<br>АникинПРО</h1>
@@ -220,5 +439,15 @@ p,.lead,.card p,.note,.pricecard span{color:#34483b}
 
 <script>
 function scrollRail(id,dir){const el=document.getElementById(id);if(el)el.scrollBy({left:dir*el.clientWidth*.78,behavior:'smooth'});}
+</script>
+
+<script>
+(function(){
+ const toggle=document.querySelector('.mobile-menu-toggle');
+ const nav=document.getElementById('mobileNav');
+ if(!toggle||!nav)return;
+ toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));nav.classList.toggle('is-open',!open);});
+ nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{toggle.setAttribute('aria-expanded','false');nav.classList.remove('is-open');}));
+})();
 </script>
 </body></html>
