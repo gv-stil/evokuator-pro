@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Эвакуатор АникинПРО — прототип главной страницы</title>
+<style>
+:root{--green:#173f32;--green2:#426b50;--lime:#b8d96b;--ink:#202923;--muted:#66736b;--milk:#f7f8f5;--line:#e1e8e1;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Manrope,Inter,Arial,sans-serif;color:var(--ink);background:#91be95 url("assets/site-bg.webp") center top/cover fixed;line-height:1.55}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1180px,calc(100% - 48px));margin:auto}.topbar{position:absolute;z-index:5;top:0;left:0;right:0;color:#fff;padding:22px 0}.nav{display:flex;align-items:center;justify-content:space-between;gap:25px}.brand{font-weight:900;font-size:19px;letter-spacing:-.6px}.navlinks{display:flex;gap:24px;font-size:13px;font-weight:700}.navright{display:flex;align-items:center;gap:20px}.phone{font-weight:800;white-space:nowrap}.maxlink{border:1px solid #ffffff80;border-radius:30px;padding:10px 17px;font-size:13px;font-weight:800}
+.hero{min-height:720px;position:relative;display:flex;align-items:center;background:var(--green);overflow:hidden}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,28,21,.56),rgba(8,28,21,.12) 65%,rgba(8,28,21,.1));z-index:1}.heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}.hero .wrap{position:relative;z-index:2;padding-top:90px}.heropanel{width:min(570px,55%);padding:44px 48px 42px;border-radius:24px;background:linear-gradient(rgba(145,190,149,.36),rgba(145,190,149,.36)),url("assets/site-bg.webp") center/cover;backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.28);box-shadow:0 20px 70px #081c1526}.eyebrow{font-size:12px;letter-spacing:1.8px;text-transform:uppercase;font-weight:900;color:var(--green2)}h1{font-size:clamp(42px,5.3vw,68px);line-height:.99;letter-spacing:-2.7px;margin:14px 0 20px;color:var(--green);font-weight:950}.hero p{font-size:18px;font-weight:700;line-height:1.45;margin:0 0 18px}.price-line{font-size:15px;color:#42564a;font-weight:800;margin-bottom:26px}.actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;background:var(--green);color:white;font-weight:900;border:0;cursor:pointer}.btn:hover{background:#245b46}.btn.secondary{background:transparent;color:var(--green);border:1px solid #9cac9f}.section{padding:90px 0}.section.soft{background:transparent}.sectionhead{max-width:760px;margin-bottom:36px}.kicker{color:var(--green2);font-size:12px;letter-spacing:1.7px;text-transform:uppercase;font-weight:900}h2{font-size:clamp(30px,3.8vw,46px);line-height:1.08;letter-spacing:-1.6px;color:var(--green);margin:8px 0 12px;font-weight:950}.lead{color:var(--muted);font-size:17px;margin:0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}.card img{width:100%;height:190px;object-fit:cover;display:block;transition:transform .32s ease}.card:hover img{transform:scale(1.045)}.cardbody{padding:20px}.card h3{margin:0 0 8px;font-size:18px;line-height:1.2;color:var(--green)}.card p{margin:0;color:var(--muted);font-size:14px}.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.pill{padding:10px 15px;border-radius:30px;background:linear-gradient(rgba(23,63,50,.86),rgba(23,63,50,.86)),url("assets/panel-bg.webp") center/cover;color:#fff;color:var(--green);font-size:13px;font-weight:900}
+.equipment{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}.equipment-photo{position:relative}.equipment-photo img{width:100%;height:450px;object-fit:cover;border-radius:22px}.equipment-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}.equipment-item{padding:15px 16px;border:1px solid var(--line);border-radius:13px;background:#fff;font-size:14px;font-weight:800}.equipment-item span{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:3px}
+.geo{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}.mapbox{min-height:310px;border-radius:22px;background:linear-gradient(135deg,#e4eee6,#f6f7f3);display:flex;align-items:center;justify-content:center;padding:35px;text-align:center;color:var(--green);position:relative;overflow:hidden}.mapbox:before{content:"";position:absolute;width:260px;height:260px;border:2px solid #9bb9a4;border-radius:50%;box-shadow:0 0 0 28px #ffffff38,0 0 0 60px #ffffff24}.mapbox strong{position:relative;font-size:26px;max-width:300px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}.step{padding:22px;border-radius:16px;background:white;border:1px solid var(--line)}.step b{display:block;color:var(--green);font-size:30px;margin-bottom:8px}.step h3{font-size:16px;margin:0 0 7px}.step p{font-size:13px;color:var(--muted);margin:0}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.gallery img{flex:0 0 min(280px,76vw);scroll-snap-align:start;width:100%;height:220px;object-fit:cover;border-radius:15px;display:block;cursor:zoom-in}.videos{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:28px}.videos video{width:100%;border-radius:16px;background:#17251f;max-height:360px}.video-label{font-size:13px;color:var(--muted);font-weight:800;margin:8px 0 0}
+.pricing{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pricecard{background:#fff;border:1px solid var(--line);padding:28px;border-radius:18px}.pricecard span{font-size:14px;color:var(--muted);font-weight:800}.pricecard strong{display:block;font-size:42px;line-height:1.1;color:var(--green);margin-top:8px}.note{font-size:13px;color:var(--muted);margin-top:18px}.reviews-placeholder{margin-top:28px;padding:22px;border:1px dashed #9cad9f;border-radius:16px;color:var(--muted);font-size:14px}
+.contact{background:linear-gradient(rgba(80,130,85,.18),rgba(80,130,85,.18)),url("assets/site-bg.webp") center/cover;color:#fff;background:var(--green);color:white;padding:76px 0}.contact h2{color:#173f32}.contact p{color:#294c35}.contactrow{display:flex;justify-content:space-between;align-items:center;gap:30px}.contactphone{display:inline-block;font-size:clamp(24px,3vw,36px);font-weight:950;white-space:nowrap;flex-shrink:0}.contactrow>div:last-child{flex:0 0 auto}.footer{background:url("assets/site-bg.webp") center/cover;color:#173f32;padding:24px 0}.footrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.mobilebar{display:none}
+@media(max-width:900px){.navlinks{display:none}.heropanel{width:min(590px,75%)}.grid{grid-template-columns:repeat(2,1fr)}.equipment{grid-template-columns:1fr 1fr;gap:25px}.steps{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.wrap{width:calc(100% - 32px)}.topbar{padding:15px 0}.nav{gap:10px}.brand{font-size:15px}.navright{gap:8px}.phone{font-size:12px}.maxlink{display:none}.hero{min-height:740px;align-items:flex-end}.heroimg{object-position:58% center}.hero:before{background:linear-gradient(0deg,rgba(8,28,21,.44),rgba(8,28,21,.04) 80%)}.hero .wrap{padding-top:120px;padding-bottom:105px}.heropanel{width:100%;padding:27px 24px;border-radius:20px;background:rgba(248,249,245,.94)}h1{font-size:43px;letter-spacing:-1.8px;margin:10px 0 14px}.hero p{font-size:16px}.price-line{font-size:13px;margin-bottom:18px}.actions{display:grid;grid-template-columns:1fr}.actions .btn{width:100%}.section{padding:62px 0}.sectionhead{margin-bottom:25px}h2{font-size:32px}.lead{font-size:15px}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{border-radius:14px}.card img{height:128px}.cardbody{padding:13px}.card h3{font-size:15px}.card p{font-size:12px}.facts{gap:7px}.pill{font-size:11px;padding:8px 10px}.equipment{grid-template-columns:1fr;gap:22px}.equipment-photo img{height:260px}.equipment-list{gap:8px}.equipment-item{padding:12px;font-size:12px}.geo{grid-template-columns:1fr;gap:20px}.mapbox{min-height:220px}.steps{grid-template-columns:1fr 1fr;gap:9px}.step{padding:15px}.step b{font-size:24px}.step h3{font-size:14px}.step p{font-size:12px}.gallery{grid-template-columns:repeat(2,1fr);gap:9px}.gallery img{flex:0 0 min(280px,76vw);scroll-snap-align:start;height:150px;border-radius:11px}.videos{grid-template-columns:1fr;gap:14px}.pricing{grid-template-columns:1fr 1fr;gap:9px}.pricecard{padding:17px}.pricecard strong{font-size:30px}.contact{background:linear-gradient(rgba(80,130,85,.18),rgba(80,130,85,.18)),url("assets/site-bg.webp") center/cover;color:#fff;padding:58px 0 90px}.contactrow{display:block}.contactrow>div:last-child{min-width:0}.contactphone{margin:18px 0;font-size:clamp(21px,6vw,30px)}.footer{background:url("assets/site-bg.webp") center/cover;padding-bottom:95px}.mobilebar{display:flex;position:fixed;z-index:20;bottom:0;left:0;right:0;gap:9px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(247,248,245,.97);box-shadow:0 -6px 25px #102e2417;border-top:1px solid var(--line)}.mobilebar a{flex:1;display:flex;justify-content:center;align-items:center;min-height:48px;border-radius:12px;background:var(--green);color:white;font-weight:900;font-size:14px}.mobilebar a:last-child{background:var(--green2)}}
+
+/* Cookie notice */
+.cookie-banner{position:fixed;z-index:50;left:50%;bottom:22px;transform:translateX(-50%);width:min(760px,calc(100% - 32px));display:flex;align-items:center;gap:22px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 45px rgba(16,46,36,.18);}
+.cookie-copy{flex:1;min-width:0}.cookie-copy strong{display:block;color:var(--green);font-size:15px;margin-bottom:3px}.cookie-copy p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}.cookie-actions{display:flex;gap:8px;flex-shrink:0}.cookie-actions button{border:0;border-radius:10px;padding:11px 15px;font-weight:800;font-size:13px;cursor:pointer}.cookie-accept{background:var(--green);color:#fff}.cookie-reject{background:#edf2ed;color:var(--green)}
+@media(max-width:600px){.cookie-banner{bottom:76px;display:block;padding:15px;border-radius:15px}.cookie-copy strong{font-size:14px}.cookie-copy p{font-size:12px}.cookie-actions{margin-top:12px}.cookie-actions button{flex:1;padding:11px 8px}}
+
+
+.carousel-shell{position:relative}
+.carousel-controls{display:flex;justify-content:flex-end;gap:10px;margin:0 0 12px}
+.arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--green);font-size:28px;line-height:1;cursor:pointer}
+.carousel-rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 16px}
+.carousel-rail>div{flex:0 0 min(340px,78vw);scroll-snap-align:start}
+.carousel-rail video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#172b22}
+.video-label{font-weight:800;color:var(--green);padding:8px 3px}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.review-card{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.review-head{display:flex;align-items:center;gap:12px;font-weight:900;color:var(--green)}
+.review-head img{width:54px;height:54px;object-fit:cover;border-radius:50%;border:1px solid var(--line)}
+.stars{color:#d8a72f;letter-spacing:2px}
+.review-card p{margin:0;color:var(--ink);font-size:14px}
+.review-cta{margin-top:24px;padding:24px;border-radius:18px;background:rgba(23,63,50,.92);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.review-cta h3{margin:0 0 4px;color:#fff}.review-cta p{margin:0;color:#e5eee6}
+.cabin-feature{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.cabin-feature img{width:100%;height:360px;object-fit:cover;border-radius:20px}
+.contact{background:linear-gradient(rgba(80,130,85,.18),rgba(80,130,85,.18)),url("assets/site-bg.webp") center/cover}
+@media(max-width:850px){.reviews-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.reviews-grid{grid-template-columns:1fr}.review-cta{display:block}.review-cta .btn{margin-top:14px}.cabin-feature{grid-template-columns:1fr}}
+
+.contactphone{white-space:nowrap;display:inline-block;font-size:clamp(22px,2.4vw,34px);letter-spacing:.2px}
+.gallery img{height:210px;object-fit:cover;border-radius:16px;transition:transform .32s ease}
+.gallery img:hover{transform:scale(1.045)}
+.review-avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#e7efe8;color:var(--green);font-size:22px;font-weight:900;border:1px solid var(--line)}
+.review-head img{object-fit:cover}
+.cookie-banner[hidden]{display:none}
+@media(max-width:600px){.contactphone{font-size:clamp(19px,5vw,25px)}.hero{min-height:650px}.heropanel{width:100%;padding:28px 24px}.hero .wrap{padding-top:90px}}
+
+/* Approved visual system: same sage-green background throughout; yellow textured buttons */
+.btn,.maxlink,.mobilebar a,.cookie-accept,.cookie-reject,.arrow,.review-cta .btn{
+ background-image:url("assets/button-bg.webp") !important;background-size:cover !important;background-position:center !important;
+ color:#173f32 !important;border:1px solid rgba(91,80,13,.28) !important;
+ box-shadow:0 3px 12px rgba(48,58,30,.12);
+}
+.btn:hover,.maxlink:hover,.mobilebar a:hover,.cookie-accept:hover,.cookie-reject:hover,.arrow:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.section,.section.soft,.contact,.footer{background-color:transparent}
+
+/* Contrast refinement approved 11.12.2026 */
+:root{--ink:#24362c;--muted:#405548;--green:#173f32;--green2:#315b43}
+body{color:#24362c}
+h1,h2,h3,.card h3,.video-label{color:#173f32}
+p,.lead,.card p,.note,.pricecard span{color:#34483b}
+.kicker{color:#315b43}
+.pill{background:#f5e8b3;color:#173f32;border:1px solid rgba(23,63,50,.12);font-weight:900}
+.btn,.arrow{background-image:url("assets/button-bg.webp");background-size:cover;background-position:center;color:#173f32;border:1px solid rgba(23,63,50,.16)}
+.btn:hover,.arrow:hover{filter:brightness(.96);color:#102d23}
+
+.equipment-item-cabin{display:flex;align-items:center;gap:12px;min-height:88px}
+.equipment-item-cabin img{width:76px;height:62px;object-fit:cover;border-radius:9px;flex:0 0 76px}
+.equipment-item-cabin div{font-weight:800}
+.equipment-item-cabin span{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:3px}
+
+.media-heading{font-size:clamp(30px,3.8vw,46px)!important;line-height:1.08!important;letter-spacing:-1.6px!important;color:var(--green)!important;margin:8px 0 12px!important;font-weight:950!important}
+.media-subhead{max-width:760px;margin:44px 0 18px!important}
+.videos.carousel-rail>.video-card{flex:0 0 min(340px,78vw);scroll-snap-align:start}
+.video-card video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#172b22}
+.video-card .video-label{padding:9px 3px 4px;font-weight:900;color:var(--green)}
+.note{margin-top:22px;padding:20px 24px;border-radius:16px;background-image:url("assets/button-bg.webp");background-size:cover;background-position:center;color:#173f32!important;font-size:18px!important;line-height:1.5;font-weight:850;border:1px solid rgba(23,63,50,.16);box-shadow:0 5px 16px rgba(23,63,50,.08)}
+
+/* Equipment cards: show only items with their own photograph */
+.equipment-list{grid-template-columns:1fr 1fr;gap:12px}
+.equipment-item-cabin{display:flex;align-items:center;gap:10px;min-height:88px;padding:11px 12px}
+.equipment-item-cabin img{width:72px;height:64px;object-fit:cover;border-radius:9px;flex:0 0 72px}
+.equipment-item-cabin div{font-weight:850;font-size:13px;line-height:1.3}
+.equipment-item-cabin span{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:4px}
+@media(max-width:600px){.equipment-list{grid-template-columns:1fr 1fr;gap:8px}.equipment-item-cabin{padding:9px;gap:8px;min-height:82px}.equipment-item-cabin img{width:58px;height:58px;flex-basis:58px}.equipment-item-cabin div{font-size:11px}}
+
+
+.mapbox.mapbox-image{min-height:310px;padding:0;background:#f4f4f2;display:block;overflow:hidden}
+.mapbox.mapbox-image:before{display:none}
+.mapbox.mapbox-image img{display:block;width:100%;height:100%;min-height:310px;object-fit:cover;object-position:center;border-radius:22px}
+@media(max-width:600px){.mapbox.mapbox-image,.mapbox.mapbox-image img{min-height:240px}}
+
+
+/* Full-width coverage map: replaces the former text-and-map layout */
+.coverage-map{width:100%;overflow:hidden;border-radius:22px;line-height:0;background:#173f32}
+.coverage-map img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:600px){.coverage-map{border-radius:14px}.coverage-map img{aspect-ratio:4/3;object-fit:cover}}
+
+</style>
+</head>
+<body id="top">
+<header class="topbar"><div class="wrap nav">
+  <a class="brand" href="#top">ЭВАКУАТОР АНИКИНПРО</a>
+  <nav class="navlinks"><a href="#services">Услуги</a><a href="#equipment">Оборудование</a><a href="#work">Наша работа</a><a href="#price">Стоимость</a><a href="#reviews">Отзывы</a></nav>
+  <div class="navright"><a class="phone" href="tel:+79184326727">+7 918 432-67-27</a><a class="maxlink" href="https://max.ru/u/f9LHodD0cOKF-8W7nI6inoknuLYe8nTBc9HiIYf1LjqdWF8iLoh43YllRiE" target="_blank" rel="noopener">Написать в MAX</a></div>
+</div></header>
+<main id="top">
+<section class="hero">
+<img class="heroimg" src="assets/hero.webp" alt="Эвакуатор с красной платформой">
+<div class="wrap"><div class="heropanel">
+<div class="eyebrow">Круглосуточная помощь на дороге</div>
+<h1>Эвакуатор<br>АникинПРО</h1>
+<p>Помощь на дороге. Перевозка до 3 тонн. Работаем круглосуточно.</p>
+<div class="price-line">Подача от 3 000 ₽ &nbsp;·&nbsp; от 80 ₽/км</div>
+<div class="actions"><a class="btn" href="tel:+79184326727">Вызвать эвакуатор</a><a class="btn secondary" href="tel:+79184326727">+7 918 432-67-27</a></div>
+</div></div></section>
+
+<section class="section soft" id="services"><div class="wrap">
+<div class="sectionhead"><div class="kicker">Чем можем помочь</div><h2>Эвакуация и помощь на дороге</h2><p class="lead">Помощь на дороге. Перевозка до 3 тонн. Работаем круглосуточно.</p></div>
+<div class="grid">
+<article class="card"><img src="assets/photo_42.jpg" alt="Эвакуатор перевозит автомобиль"><div class="cardbody"><h3>Эвакуация автомобилей</h3><p>Перевозка автомобилей до 3 тонн в любом техническом состоянии.</p></div></article>
+<article class="card"><img src="assets/photo_53.jpg" alt="Перевозка мотоцикла на эвакуаторе"><div class="cardbody"><h3>Перевозка мототехники</h3><p>Мотоцикл на платформе. Другие виды техники — по предварительному согласованию.</p></div></article>
+<article class="card"><img src="assets/photo_39.jpg" alt="Эвакуатор и заездные аппарели для погрузки автомобиля"><div class="cardbody"><h3>Помощь при погрузке</h3><p>Оборудование для перемещения и погрузки автомобиля.</p></div></article>
+<article class="card"><img src="assets/photo_60.jpg" alt="Помощь с колесом автомобиля с использованием домкрата"><div class="cardbody"><h3>Помощь на дороге</h3><p>Запуск аккумулятора и подкачка шин.</p></div></article>
+</div><div class="facts"><span class="pill">24/7 без выходных</span><span class="pill">До 3 тонн</span><span class="pill">Краснодарский край и вся Россия</span></div>
+</div></section>
+
+<section class="section" id="equipment"><div class="wrap equipment">
+<div class="equipment-photo"><img src="assets/dollies.jpg" alt="Подкаты для эвакуации"></div>
+<div><div class="kicker">Оснащение эвакуатора</div><h2>Техника, готовая к работе</h2><p class="lead">Оборудование помогает справляться с разными дорожными ситуациями.</p>
+<div class="equipment-list">
+<div class="equipment-item equipment-item-cabin"><img src="assets/equipment_winch.jpg" alt="Фирменная лебёдка Рунва"><div>Лебёдка фирменная Рунва на 6,5 тонн</div></div>
+<div class="equipment-item equipment-item-cabin"><img src="assets/equipment_jack_dollies.jpg" alt="Подкаты и гидравлический домкрат"><div>4 подката<span>Для перемещения автомобиля</span></div></div>
+<div class="equipment-item equipment-item-cabin"><img src="assets/equipment_tow_strap.webp" alt="Жёлтый буксировочный трос с шаклами"><div>Трос 50 метров</div></div>
+<div class="equipment-item equipment-item-cabin"><img src="assets/equipment_compressor.jpg" alt="Компрессор для подкачки колёс"><div>Компрессор<span>Шланг 8 метров</span></div></div>
+<div class="equipment-item equipment-item-cabin"><img src="assets/equipment_jumpstart.jpg" alt="Пусковое устройство и провода"><div>Помощь при запуске двигателя<span>Пусковое устройство и провода</span></div></div>
+<div class="equipment-item equipment-item-cabin"><img src="assets/cabin-comfort.webp" alt="Вид из тёплой кабины эвакуатора"><div>Тёплая кабина<span>Комфорт в дороге</span></div></div>
+</div></div></div></section>
+<section class="section soft" id="geography"><div class="wrap">
+<div class="coverage-map"><img src="assets/coverage-russia-map.png" alt="География выезда эвакуатора АникинПРО: Краснодарский край и междугородние перевозки по России"></div>
+<div class="sectionhead" style="margin:46px 0 0"><div class="kicker">Всего 4 шага</div><h2>Как мы работаем</h2></div>
+<div class="steps">
+<div class="step"><b>01</b><h3>Позвоните нам</h3><p>Расскажите, где находится автомобиль и какая помощь нужна.</p></div>
+<div class="step"><b>02</b><h3>Согласуем стоимость</h3><p>Уточним маршрут, особенности погрузки и цену до начала работы.</p></div>
+<div class="step"><b>03</b><h3>Выезжаем к вам</h3><p>Направляем эвакуатор по указанному адресу.</p></div>
+<div class="step"><b>04</b><h3>Доставляем</h3><p>Перевозим машину, технику или оборудование в согласованное место.</p></div>
+</div></div></section>
+
+<section class="section" id="work"><div class="wrap">
+<div class="sectionhead"><div class="kicker">Реальные кадры</div><h2 class="media-heading">Фото с мест работы</h2><p class="lead">Реальные кадры эвакуации, перевозок и помощи на дороге.</p></div>
+<div class="carousel-shell">
+<div class="carousel-controls"><button type="button" class="arrow" aria-label="Предыдущие фотографии" onclick="scrollRail('photoRail',-1)">‹</button><button type="button" class="arrow" aria-label="Следующие фотографии" onclick="scrollRail('photoRail',1)">›</button></div>
+<div class="gallery carousel-rail" id="photoRail"><img src="assets/photo_02.jpg" alt="Фотография работы эвакуатора 2"><img src="assets/photo_05.jpg" alt="Фотография работы эвакуатора 5"><img src="assets/photo_06.jpg" alt="Фотография работы эвакуатора 6"><img src="assets/photo_07.jpg" alt="Фотография работы эвакуатора 7"><img src="assets/photo_08.jpg" alt="Фотография работы эвакуатора 8"><img src="assets/photo_09.jpg" alt="Фотография работы эвакуатора 9"><img src="assets/photo_10.jpg" alt="Фотография работы эвакуатора 10"><img src="assets/photo_11.jpg" alt="Фотография работы эвакуатора 11"><img src="assets/photo_12.jpg" alt="Фотография работы эвакуатора 12"><img src="assets/photo_13.jpg" alt="Фотография работы эвакуатора 13"><img src="assets/photo_28.jpg" alt="Фотография работы эвакуатора 28"><img src="assets/photo_29.jpg" alt="Фотография работы эвакуатора 29"><img src="assets/photo_30.jpg" alt="Фотография работы эвакуатора 30"><img src="assets/photo_31.jpg" alt="Фотография работы эвакуатора 31"><img src="assets/photo_32.jpg" alt="Фотография работы эвакуатора 32"><img src="assets/photo_33.jpg" alt="Фотография работы эвакуатора 33"><img src="assets/photo_34.jpg" alt="Фотография работы эвакуатора 34"><img src="assets/photo_35.jpg" alt="Фотография работы эвакуатора 35"><img src="assets/photo_36.jpg" alt="Фотография работы эвакуатора 36"><img src="assets/photo_37.jpg" alt="Фотография работы эвакуатора 37"><img src="assets/photo_38.jpg" alt="Фотография работы эвакуатора 38"><img src="assets/photo_39.jpg" alt="Фотография работы эвакуатора 39"><img src="assets/photo_40.jpg" alt="Фотография работы эвакуатора 40"><img src="assets/photo_41.jpg" alt="Фотография работы эвакуатора 41"><img src="assets/photo_42.jpg" alt="Фотография работы эвакуатора 42"><img src="assets/photo_43.jpg" alt="Фотография работы эвакуатора 43"><img src="assets/photo_44.jpg" alt="Фотография работы эвакуатора 44"><img src="assets/photo_45.jpg" alt="Фотография работы эвакуатора 45"><img src="assets/photo_46.jpg" alt="Фотография работы эвакуатора 46"><img src="assets/photo_47.jpg" alt="Фотография работы эвакуатора 47"><img src="assets/photo_48.jpg" alt="Фотография работы эвакуатора 48"><img src="assets/photo_49.jpg" alt="Фотография работы эвакуатора 49"><img src="assets/photo_50.jpg" alt="Фотография работы эвакуатора 50"><img src="assets/photo_53.jpg" alt="Фотография работы эвакуатора 53"><img src="assets/photo_54.jpg" alt="Фотография работы эвакуатора 54"><img src="assets/photo_55.jpg" alt="Фотография работы эвакуатора 55"><img src="assets/photo_56.jpg" alt="Фотография работы эвакуатора 56"><img src="assets/photo_57.jpg" alt="Фотография работы эвакуатора 57"><img src="assets/photo_58.jpg" alt="Фотография работы эвакуатора 58"><img src="assets/photo_59.jpg" alt="Фотография работы эвакуатора 59"><img src="assets/photo_60.jpg" alt="Фотография работы эвакуатора 60"><img src="assets/photo_61.jpg" alt="Фотография работы эвакуатора 61"><img src="assets/photo_62.jpg" alt="Фотография работы эвакуатора 62"><img src="assets/photo_63.jpg" alt="Фотография работы эвакуатора 63"><img src="assets/photo_64.jpg" alt="Фотография работы эвакуатора 64"><img src="assets/photo_65.jpg" alt="Фотография работы эвакуатора 65"><img src="assets/photo_66.jpg" alt="Фотография работы эвакуатора 66"><img src="assets/photo_67.jpg" alt="Фотография работы эвакуатора 67"><img src="assets/work_20261212_125339.jpg" alt="Эвакуатор на месте работы"><img src="assets/work_20261212_125327.jpg" alt="Водитель рядом с эвакуатором"></div></div>
+<div class="sectionhead media-subhead"><h2 class="media-heading">Видео с мест работы</h2><p class="lead">Короткие ролики из реальных выездов.</p></div>
+<div class="carousel-shell">
+<div class="carousel-controls"><button type="button" class="arrow" aria-label="Предыдущие видео" onclick="scrollRail('videoRail',-1)">‹</button><button type="button" class="arrow" aria-label="Следующие видео" onclick="scrollRail('videoRail',1)">›</button></div>
+<div class="videos carousel-rail" id="videoRail">
+<div class="video-card"><video controls preload="metadata" playsinline src="assets/video_03.mp4"></video><div class="video-label">Помощь на дороге</div></div>
+<div class="video-card"><video controls preload="metadata" playsinline src="assets/video_04.mp4"></video><div class="video-label">Ночная работа</div></div>
+<div class="video-card"><video controls preload="metadata" playsinline src="assets/new_video_1.mp4"></video><div class="video-label">Эвакуация автомобиля</div></div>
+<div class="video-card"><video controls preload="metadata" playsinline src="assets/new_video_2.mp4"></video><div class="video-label">Помощь застрявшему автомобилю</div></div>
+<div class="video-card"><video controls preload="metadata" playsinline src="assets/new_video_3.mp4"></video><div class="video-label">Эвакуация в зимних условиях</div></div>
+<div class="video-card"><video controls preload="metadata" playsinline src="assets/new_video_4.mp4"></video><div class="video-label">Погрузка автомобиля</div></div>
+<div class="video-card"><video controls preload="metadata" playsinline src="assets/new_video_5.mp4"></video><div class="video-label">Работа эвакуатора</div></div>
+<div class="video-card"><video controls preload="metadata" playsinline src="assets/video_20261212_125633.mp4"></video><div class="video-label">Новый выезд — видео 1</div></div>
+<div class="video-card"><video controls preload="metadata" playsinline src="assets/video_20261212_125614.mp4"></video><div class="video-label">Новый выезд — видео 2</div></div>
+</div></div></div></section>
+
+<section class="section soft" id="price"><div class="wrap">
+<div class="sectionhead"><div class="kicker">Стоимость услуг</div><h2>Понятные условия и стоимость</h2><p class="lead">Ориентировочные цены. Точную стоимость согласуем до начала работы.</p></div>
+<div class="pricing"><div class="pricecard"><span>Подача эвакуатора</span><strong>от 3 000 ₽</strong></div><div class="pricecard"><span>Стоимость перевозки</span><strong>от 80 ₽/км</strong></div></div>
+<p class="note">Итоговая стоимость зависит от маршрута и условий перевозки. Цена согласовывается по телефону до начала работы.</p>
+<div class="reviews-block" id="reviews" style="scroll-margin-top:90px">
+<div class="sectionhead"><div class="kicker">Мнение клиентов</div><h2>Отзывы клиентов</h2><p class="lead">Спасибо за доверие и обратную связь.</p></div>
+<div class="reviews-grid">
+<article class="review-card"><div class="review-head"><span class="review-avatar">Д</span><div>Денис<div class="stars">★★★★★</div></div></div><p>Огромное спасибо за чёткую работу. Приехал быстро, цена адекватная, сам сдал авто в СТО. Если кому понадобится эвакуатор, советую! Проверил сегодня лично. Не посредник!</p></article>
+<article class="review-card"><div class="review-head"><img src="assets/review_mikhail.jpg" alt=""><div>Михаил<div class="stars">★★★★★</div></div></div><p>Всё прошло отлично! Обратился за помощью с перевозкой автомобиля. Договорились быстро, всё прошло спокойно и без проблем. Рекомендую!</p></article>
+<article class="review-card"><div class="review-head"><img src="assets/review_vladimir.jpg" alt=""><div>Владимир<div class="stars">★★★★★</div></div></div><p>Хороший специалист, всё объяснил и рассказал, как будет проходить эвакуация. Автомобиль доставили в согласованное место. Спасибо за помощь!</p></article>
+<article class="review-card"><div class="review-head"><img src="assets/review_aleksandr.webp" alt=""><div>Александр<div class="stars">★★★★★</div></div></div><p>Всё отлично, всё устроило. Договорились о перевозке автомобиля, всё прошло хорошо. Рекомендую!</p></article>
+<article class="review-card"><div class="review-head"><img src="assets/review_alexey.webp" alt=""><div>Алексей Ш<div class="stars">★★★★★</div></div></div><p>Всё прошло хорошо. Спасибо за помощь и аккуратную перевозку автомобиля!</p></article>
+<article class="review-card"><div class="review-head"><img src="assets/review_ssb.webp" alt=""><div>SSB PC<div class="stars">★★★★★</div></div></div><p>Всё прошло отлично! Приятное общение, ответственное отношение к работе. Автомобиль доставили без проблем. Рекомендую!</p></article>
+<article class="review-card"><div class="review-head"><img src="assets/review_aleksandr2.webp" alt=""><div>Aleksandr<div class="stars">★★★★★</div></div></div><p>Серьёзный и ответственный специалист. Всё прошло успешно, остался доволен услугой. Смело рекомендую!</p></article>
+</div>
+<div class="review-cta"><div><h3>Есть опыт работы с нами?</h3><p>Оставьте отзыв — ваше мнение важно для нас.</p></div><a class="btn" href="https://yandex.ru/maps/-/CXTyeNzP" target="_blank" rel="noopener noreferrer">Оставить отзыв</a></div>
+</div>
+</div></section>
+
+<section class="contact" id="contacts"><div class="wrap contactrow">
+<div><div class="kicker" style="color:#c6dfa0">Связь 24/7</div><h2>Нужна помощь? Звоните — мы на связи!</h2><p>Краснодарский край и вся Россия · Без выходных</p></div>
+<div><a class="contactphone" href="tel:+79184326727">+7 918 432-67-27</a><div class="actions" style="margin-top:14px"><a class="btn" style="background:#fff;color:var(--green)" href="tel:+79184326727">Позвонить</a><a class="btn" style="background:#426b50" href="https://max.ru/u/f9LHodD0cOKF-8W7nI6inoknuLYe8nTBc9HiIYf1LjqdWF8iLoh43YllRiE" target="_blank" rel="noopener">Написать в MAX</a></div></div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap footrow"><strong>ЭВАКУАТОР АНИКИНПРО</strong><span>+7 918 432-67-27</span><span>Краснодарский край и вся Россия</span><span>© 2026</span></div></footer>
+<div class="mobilebar"><a href="tel:+79184326727">Позвонить</a><a href="https://max.ru/u/f9LHodD0cOKF-8W7nI6inoknuLYe8nTBc9HiIYf1LjqdWF8iLoh43YllRiE" target="_blank" rel="noopener">MAX</a></div>
+
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Уведомление об использовании cookie" aria-live="polite" hidden>
+  <div class="cookie-copy"><strong>Мы используем cookie</strong><p>Cookie помогают обеспечить корректную работу сайта. Вы можете принять или отклонить их использование.</p></div>
+  <div class="cookie-actions"><button class="cookie-accept" id="cookieAccept" type="button">Принять</button><button class="cookie-reject" id="cookieReject" type="button">Отклонить</button></div>
+</div>
+<script>
+(function(){
+  const banner=document.getElementById('cookieBanner');
+  try { if (!localStorage.getItem('anikinpro-cookie-choice')) banner.hidden=false; }
+  catch(e) { banner.hidden=false; }
+  function choose(value){
+    try { localStorage.setItem('anikinpro-cookie-choice',value); } catch(e) {}
+    banner.hidden=true;
+  }
+  document.getElementById('cookieAccept').addEventListener('click',()=>choose('accepted'));
+  document.getElementById('cookieReject').addEventListener('click',()=>choose('rejected'));
+})();
+</script>
+
+<script>
+function scrollRail(id,dir){const el=document.getElementById(id);if(el)el.scrollBy({left:dir*el.clientWidth*.78,behavior:'smooth'});}
+</script>
+</body></html>
