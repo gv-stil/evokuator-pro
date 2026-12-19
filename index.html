@@ -1284,6 +1284,48 @@ p,.lead,.card p,.step p,.note,.pricecard span,.equipment-item-cabin span{
   .reviews-block{margin-top:54px}
 }
 
+
+
+/* MOBILE HERO: full first viewport while preserving the complete approved banner */
+@media (max-width: 600px) {
+  .hero {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: calc(100svh - 62px) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #00584f !important;
+  }
+  .heroimg {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    flex: 0 1 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+  .hero-hotspots {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1672 / 941 !important;
+    transform: translate(-50%, -50%) !important;
+  }
+}
+
 </style>
 </head>
 <body id="top">
