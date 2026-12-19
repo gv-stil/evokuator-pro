@@ -175,11 +175,12 @@ h1,h2,h3{color:#12392c}
   --green:#12392c;
   --green2:#294f3b;
 }
-html{scroll-padding-top:82px}
+html{scroll-padding-top:0 !important; scroll-behavior:smooth}
+section[id], .reviews-block[id]{scroll-margin-top:0 !important}
 body{font-size:16px;color:#1d3026}
 p,.lead,.card p,.step p,.note,.pricecard span{color:#263d30}
 .topbar{z-index:40}
-.navlinks a{scroll-margin-top:90px}
+.navlinks a{scroll-margin-top:0}
 .facts .pill{
   background-color:#f6df68 !important;
   background-image:url("assets/button-bg.webp") !important;
@@ -1214,6 +1215,75 @@ p,.lead,.card p,.step p,.note,.pricecard span,.equipment-item-cabin span{
   .topbar{padding:9px 0!important}
 }
 
+
+
+/* === MOBILE SERVICES FIX 19.12.2026 ===
+   On phones, service cards are stacked in one compact column.
+   Remove equal-height desktop rows and flex-growing images that create large blank panels. */
+@media (max-width: 760px) {
+  #services .grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-rows: auto !important;
+    align-items: start !important;
+    gap: 16px !important;
+  }
+  #services .grid > .card,
+  #services .grid > .card:nth-child(4),
+  #services .grid > .card:nth-child(5) {
+    grid-column: auto !important;
+    justify-self: stretch !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    display: block !important;
+    align-self: start !important;
+  }
+  #services .grid > .card > img {
+    display: block !important;
+    width: 100% !important;
+    height: clamp(155px, 43vw, 220px) !important;
+    min-height: 0 !important;
+    max-height: 220px !important;
+    flex: none !important;
+    object-fit: cover !important;
+  }
+  #services .grid > .card > .cardbody {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 14px 15px 16px !important;
+  }
+  #services .grid > .card h3 {
+    margin: 0 0 7px !important;
+    font-size: 16px !important;
+    line-height: 1.25 !important;
+  }
+  #services .grid > .card p {
+    margin: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.42 !important;
+  }
+  #services .facts {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 9px !important;
+    margin-top: 18px !important;
+  }
+  #services .facts .pill {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+  }
+}
+
+
+/* Section rhythm: reviews are nested inside the pricing section, so add the missing section gap. */
+.reviews-block{margin-top:90px}
+@media(max-width:600px){
+  .reviews-block{margin-top:54px}
+}
+
 </style>
 </head>
 <body id="top">
@@ -1301,7 +1371,7 @@ p,.lead,.card p,.step p,.note,.pricecard span,.equipment-item-cabin span{
 <div class="sectionhead"><div class="kicker">Стоимость услуг</div><h2>Понятные условия и стоимость</h2><p class="lead">Ориентировочные цены. Точную стоимость согласуем до начала работы.</p></div>
 <div class="pricing"><div class="pricecard"><span>Подача эвакуатора</span><strong>от 3 000 ₽</strong></div><div class="pricecard"><span>Стоимость перевозки</span><strong>от 80 ₽/км</strong></div></div>
 <p class="note">Итоговая стоимость зависит от маршрута и условий перевозки. Цена согласовывается по телефону до начала работы.</p>
-<div class="reviews-block" id="reviews" style="scroll-margin-top:90px">
+<div class="reviews-block" id="reviews">
 <div class="sectionhead"><div class="kicker">Мнение клиентов</div><h2>Отзывы клиентов</h2><p class="lead">Спасибо за доверие и обратную связь.</p></div>
 <div class="reviews-grid">
 <article class="review-card"><div class="review-head"><span class="review-avatar">Д</span><div>Денис<div class="stars">★★★★★</div></div></div><p>Огромное спасибо за чёткую работу. Приехал быстро, цена адекватная, сам сдал авто в СТО. Если кому понадобится эвакуатор, советую! Проверил сегодня лично. Не посредник!</p></article>
