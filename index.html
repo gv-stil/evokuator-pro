@@ -1196,13 +1196,31 @@ p,.lead,.card p,.step p,.note,.pricecard span,.equipment-item-cabin span{
   }
 }
 
+
+/* Header-only corrections requested: remove duplicate small brand label and clarify 1–8 spacing. */
+.topbar .brand{display:none!important}
+.topbar .phone .phone-one{display:inline-block;margin-right:.10em}
+
+
+/* Responsive header: reserve its own row so navigation never overlaps banner text. */
+.topbar{
+  position:relative!important;
+  top:auto!important;left:auto!important;right:auto!important;
+  background:#00584f!important;
+  padding:10px 0!important;
+}
+.topbar .nav{min-height:44px}
+@media(max-width:600px){
+  .topbar{padding:9px 0!important}
+}
+
 </style>
 </head>
 <body id="top">
 <header class="topbar"><div class="wrap nav">
-  <a class="brand" href="#top">Эвакуатор АникинПРО</a>
+  <span class="brand" aria-hidden="true"></span>
   <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobileNav">Меню <span aria-hidden="true">☰</span></button><nav class="navlinks" id="mobileNav"><a href="#services">Услуги</a><a href="#equipment">Оборудование</a><a href="#work">Наша работа</a><a href="#price">Стоимость</a><a href="#reviews">Отзывы</a></nav>
-  <div class="navright"><a class="phone" href="tel:+79184326727">+7 918 432-67-27</a><a class="maxlink" href="https://max.ru/u/f9LHodD0cOKF-8W7nI6inoknuLYe8nTBc9HiIYf1LjqdWF8iLoh43YllRiE" target="_blank" rel="noopener">Написать в MAX</a></div>
+  <div class="navright"><a class="phone" href="tel:+79184326727">+7 9<span class="phone-one">1</span>8 432-67-27</a><a class="maxlink" href="https://max.ru/u/f9LHodD0cOKF-8W7nI6inoknuLYe8nTBc9HiIYf1LjqdWF8iLoh43YllRiE" target="_blank" rel="noopener">Написать в MAX</a></div>
 </div></header>
 <main id="top">
 <section class="hero">
