@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Эвакуатор АникинПРО — прототип главной страницы</title>
+<title>Эвакуатор АникинПРО</title>
 <style>
 :root{--green:#173f32;--green2:#426b50;--lime:#b8d96b;--ink:#202923;--muted:#66736b;--milk:#f7f8f5;--line:#e1e8e1;--white:#fff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Manrope,Inter,Arial,sans-serif;color:var(--ink);background:#91be95 url("assets/site-bg.webp") center top/cover fixed;line-height:1.55}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1180px,calc(100% - 48px));margin:auto}.topbar{position:absolute;z-index:5;top:0;left:0;right:0;color:#fff;padding:22px 0}.nav{display:flex;align-items:center;justify-content:space-between;gap:25px}.brand{font-weight:900;font-size:19px;letter-spacing:-.6px}.navlinks{display:flex;gap:24px;font-size:13px;font-weight:700}.navright{display:flex;align-items:center;gap:20px}.phone{font-weight:800;white-space:nowrap}.maxlink{border:1px solid #ffffff80;border-radius:30px;padding:10px 17px;font-size:13px;font-weight:800}
@@ -322,17 +322,895 @@ p,.lead,.card p,.step p,.note,.pricecard span{color:#263d30}
   .facts .pill{font-size:13px !important}
 }
 
+
+/* === GV CLIENT APPROVED STYLE — MALACHITE / RED / SOUTHGHETTO-LIKE === */
+:root{
+ --green:#00584f;
+ --green2:#006b5d;
+ --ink:#f7f5ef;
+ --muted:#e4e9e3;
+ --milk:#f7f5ef;
+ --line:rgba(255,255,255,.22);
+ --client-red:#a32028;
+ --client-red-dark:#74131c;
+}
+html,body{background:#00584f!important;color:#fff!important}
+body{
+ background:#00584f!important;
+ font-family:"SouthGhetto","Arial Black","Trebuchet MS",Arial,sans-serif!important;
+ font-weight:700;
+}
+h1,h2,h3,.brand,.kicker,.eyebrow,.lead,.hero p,.price-line,
+.card h3,.card p,.step h3,.step p,.equipment-item-cabin div,
+.video-label,.pricecard span,.pricecard strong,.note,.contactphone,
+.review-head,.review-card p,.footrow,.navlinks,.phone{
+ font-family:"SouthGhetto","Arial Black","Trebuchet MS",Arial,sans-serif!important;
+ font-weight:900!important;
+}
+.topbar{
+ position:absolute!important;background:transparent!important;
+ color:#fff!important;
+}
+.brand,.navlinks a,.phone{color:#fff!important;text-shadow:0 2px 5px #002c27}
+.mobile-menu-toggle{
+ background:linear-gradient(180deg,#c8323b 0%,#a32028 48%,#74131c 100%)!important;
+ border:1px solid #ff8a8e!important;color:#fff!important;
+ box-shadow:inset 0 2px 3px #ffffff80,0 5px 0 #5c1017,0 8px 18px #001e1b80!important;
+}
+.navlinks{background:#00483f!important}
+.navlinks a{color:#fff!important}
+.hero{
+ min-height:0!important;height:auto!important;aspect-ratio:1672/941!important;
+ display:block!important;background:#00584f!important;padding:0!important;
+}
+.hero:before{display:none!important}
+.heroimg{
+ position:relative!important;inset:auto!important;display:block!important;
+ width:100%!important;height:100%!important;object-fit:contain!important;
+ object-position:center!important;
+}
+.hero .wrap,.heropanel{display:none!important}
+.section,.section.soft{
+ background:transparent!important;color:#fff!important;
+}
+.sectionhead h2,.media-heading,.contact h2,h2,h3,.kicker,.lead,
+.card h3,.card p,.step h3,.step p,.note,.video-label,
+.pricecard span,.pricecard strong,.review-card p,.review-head{
+ color:#fff!important;
+}
+p,.lead,.card p,.step p,.note,.pricecard span,.equipment-item-cabin span{
+ color:#f0f3ed!important;
+}
+.card,.step,.equipment-item,.pricecard,.review-card{
+ background:linear-gradient(145deg,#087266 0%,#00483f 62%,#003b35 100%)!important;
+ color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;
+ border-radius:18px!important;
+ box-shadow:inset 0 2px 3px rgba(255,255,255,.20),
+            0 8px 0 #00372f,0 14px 24px rgba(0,20,17,.32)!important;
+}
+.card img,.equipment-photo img,.gallery img,.video-card video,.cabin-feature img{
+ border-radius:14px!important;
+}
+.facts .pill,.btn,.maxlink,.mobilebar a,.cookie-actions button,
+.arrow,.review-cta .btn{
+ background:linear-gradient(180deg,#ed5960 0%,#c52b34 24%,#a32028 58%,#74131c 100%)!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ border:1px solid #ff9a9e!important;
+ border-radius:14px!important;
+ font-weight:900!important;
+ text-shadow:0 1px 2px rgba(60,0,0,.45);
+ box-shadow:inset 0 2px 3px rgba(255,255,255,.75),
+            inset 0 -3px 5px rgba(70,0,0,.4),
+            0 5px 0 #5b1017,0 9px 16px rgba(0,20,17,.35)!important;
+}
+.btn:hover,.maxlink:hover,.mobilebar a:hover,.arrow:hover{
+ filter:brightness(1.08);transform:translateY(-2px)
+}
+.facts .pill{display:inline-flex;align-items:center;padding:11px 17px}
+.pricecard strong{color:#fff!important}
+.note{
+ background:linear-gradient(145deg,#087266,#00483f)!important;
+ border:1px solid rgba(255,255,255,.22)!important;
+ box-shadow:inset 0 2px 3px #ffffff30,0 7px 0 #00372f,0 12px 22px #001e1b70!important;
+}
+.contact{
+ background:linear-gradient(145deg,#00675b,#003e37)!important;color:#fff!important;
+}
+.contact h2,.contact p,.contact .kicker{color:#fff!important}
+.footer{background:#003e37!important;color:#fff!important}
+.footer strong,.footer span{color:#fff!important}
+.review-cta{
+ background:linear-gradient(145deg,#087266,#003e37)!important;color:#fff!important;
+ border:1px solid rgba(255,255,255,.2);
+ box-shadow:inset 0 2px 3px #ffffff30,0 8px 0 #00342e,0 14px 24px #001e1b70;
+}
+.review-cta h3,.review-cta p{color:#fff!important}
+.arrow{
+ width:48px!important;height:48px!important;display:grid;place-items:center;
+ font-size:32px!important;line-height:1!important;
+}
+.carousel-shell{position:relative;padding:0 58px}
+.carousel-controls{
+ position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);
+ display:flex;justify-content:space-between;align-items:center;
+ margin:0;z-index:6;pointer-events:none;
+}
+.carousel-controls .arrow{pointer-events:auto}
+.carousel-rail{scrollbar-width:thin}
+.gallery.carousel-rail{padding-top:10px;padding-bottom:18px}
+.cookie-banner{
+ background:linear-gradient(145deg,#087266,#00483f)!important;
+ border:1px solid rgba(255,255,255,.25)!important;color:#fff!important;
+ box-shadow:0 12px 35px #001e1b80!important;
+}
+.cookie-copy strong,.cookie-copy p{color:#fff!important}
+.cookie-reject{background:linear-gradient(180deg,#ed5960,#a32028)!important;color:#fff!important}
+.mobilebar{background:#003e37!important;border-top:1px solid #ffffff30!important}
+@media(max-width:600px){
+ .hero{aspect-ratio:1672/941!important;min-height:0!important;padding:0!important}
+ .heroimg{width:100%!important;height:auto!important;object-fit:contain!important}
+ .carousel-shell{padding:0 42px}
+ .carousel-controls{left:0;right:0}
+ .arrow{width:38px!important;height:38px!important;font-size:27px!important}
+ .gallery.carousel-rail{gap:10px}
+ .card,.step,.equipment-item,.pricecard,.review-card{border-radius:15px!important}
+}
+
+
+
+/* Clickable hero buttons: visible button pixels are duplicated as cropped layers,
+   so the artwork itself moves on hover without any rectangular hover plate. */
+.hero{position:relative!important}
+.hero-hotspots{position:absolute;inset:0;z-index:8;pointer-events:none}
+.hero-hotspot{
+  position:absolute;display:block;pointer-events:auto;top:75.2%;height:13.4%;
+  border-radius:3%;background:transparent;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;isolation:isolate;
+  transition:transform .22s cubic-bezier(.2,.75,.25,1),filter .22s ease;
+  transform-origin:center;
+}
+.hero-hotspot::before{
+  content:"";position:absolute;inset:0;display:block;border-radius:inherit;
+  background-image:url("assets/hero-approved.webp");background-repeat:no-repeat;
+  pointer-events:none;transition:inherit;
+}
+.hero-hotspot-call{left:3.3%;width:30.3%}
+.hero-hotspot-call::before{
+  background-size:330.033% 746.269%;
+  background-position:4.734% 86.99%;
+}
+.hero-hotspot-phone{left:35.0%;width:29.5%}
+.hero-hotspot-phone::before{
+  background-size:338.983% 746.269%;
+  background-position:49.645% 86.99%;
+}
+.hero-hotspot:hover{
+  transform:translateY(-4px) scale(1.012);
+  filter:drop-shadow(0 5px 5px rgba(0,0,0,.24)) brightness(1.06);
+}
+.hero-hotspot:active{transform:translateY(-1px) scale(.995)}
+.hero-hotspot:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* Actual client-selected SouthGhetto font */
+@font-face{
+  font-family:"SouthGhetto";
+  src:url("assets/SOUTHGHETTO.ttf") format("truetype");
+  font-style:normal;
+  font-weight:400 900;
+  font-display:swap;
+}
+
+
+/* === CLIENT CARD COLOR CORRECTIONS — 15 DEC 2026 === */
+/* 1. Service cards under photos: white surfaces, black copy. Keep same image files. */
+.card{
+  background:#fff!important;
+  color:#171717!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+  border-radius:18px!important;
+  box-shadow:0 7px 0 rgba(0,0,0,.14),0 12px 22px rgba(0,0,0,.18)!important;
+}
+.card .cardbody,.card h3,.card p,.cardbody h3,.cardbody p{
+  background:transparent!important;
+  color:#151515!important;
+  -webkit-text-fill-color:#151515!important;
+}
+.card img{
+  display:block!important;
+  width:100%!important;
+  height:auto;
+  object-fit:cover;
+  border-radius:14px 14px 0 0!important;
+}
+
+/* 2. Equipment pills: white card, black text; preserve the exact existing image assets. */
+.equipment-item,.equipment-item-cabin{
+  background:#fff!important;
+  color:#151515!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  border-radius:16px!important;
+  box-shadow:0 6px 0 rgba(0,0,0,.13),0 10px 18px rgba(0,0,0,.16)!important;
+}
+.equipment-item div,.equipment-item span,.equipment-item-cabin div,
+.equipment-item-cabin span{
+  color:#151515!important;
+  -webkit-text-fill-color:#151515!important;
+  background:transparent!important;
+}
+.equipment-item img,.equipment-item-cabin img{
+  object-fit:cover!important;
+  image-rendering:auto!important;
+  border-radius:10px!important;
+}
+
+/* 3. Coverage map: remove pale-green frame and let the existing map fill more width.
+      Keep intrinsic ratio so desktop/mobile never crop or stretch it. */
+.coverage-map{
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  width:100%!important;
+  max-width:none!important;
+  overflow:visible!important;
+  line-height:0!important;
+}
+.coverage-map img{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  border:0!important;
+  border-radius:12px!important;
+  box-shadow:none!important;
+}
+
+/* 4. Work-process cards: white surfaces, black text. */
+.step{
+  background:#fff!important;
+  color:#151515!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  border-radius:18px!important;
+  box-shadow:0 7px 0 rgba(0,0,0,.13),0 12px 22px rgba(0,0,0,.16)!important;
+}
+.step b,.step h3,.step p,.step div,.step span{
+  color:#151515!important;
+  -webkit-text-fill-color:#151515!important;
+}
+
+/* 5. Price cards: white with black text. */
+.pricecard{
+  background:#fff!important;
+  color:#151515!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  border-radius:18px!important;
+  box-shadow:0 7px 0 rgba(0,0,0,.13),0 12px 22px rgba(0,0,0,.16)!important;
+}
+.pricecard span,.pricecard strong,.pricecard p{
+  color:#151515!important;
+  -webkit-text-fill-color:#151515!important;
+}
+
+/* 6. Price clarification callout: red surface with white text. */
+.note{
+  background:linear-gradient(180deg,#d7353e 0%,#b51e29 58%,#8f1721 100%)!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border:1px solid rgba(255,255,255,.86)!important;
+  border-radius:16px!important;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.42),
+             0 6px 0 #70121a,
+             0 12px 20px rgba(0,0,0,.22)!important;
+}
+
+/* 7. Reviews: white cards with black text. Keep review photos and star color. */
+.review-card{
+  background:#fff!important;
+  color:#151515!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  border-radius:18px!important;
+  box-shadow:0 7px 0 rgba(0,0,0,.13),0 12px 22px rgba(0,0,0,.16)!important;
+}
+.review-head,.review-head div,.review-card p,.review-card h3,
+.review-card strong,.review-card span:not(.stars):not(.review-avatar){
+  color:#151515!important;
+  -webkit-text-fill-color:#151515!important;
+}
+.review-card .stars{color:#d5a12b!important;-webkit-text-fill-color:#d5a12b!important}
+.review-avatar{background:#f1f1f1!important;color:#151515!important}
+
+/* Review invitation remains a red call-to-action, with white text. */
+.review-cta{
+  background:linear-gradient(180deg,#d7353e 0%,#b51e29 58%,#8f1721 100%)!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.88)!important;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.42),0 6px 0 #70121a,0 12px 20px rgba(0,0,0,.22)!important;
+}
+.review-cta h3,.review-cta p,.review-cta strong{color:#fff!important;-webkit-text-fill-color:#fff!important}
+
+/* Responsive map: preserve full image, no crop, no fixed height. */
+@media(max-width:900px){
+ .coverage-map{width:100%!important;max-width:100%!important}
+ .coverage-map img{width:100%!important;height:auto!important;object-fit:contain!important}
+}
+@media(max-width:600px){
+ .card,.equipment-item,.step,.pricecard,.review-card{border-radius:14px!important}
+ .coverage-map{padding:0!important;margin:0!important}
+ .coverage-map img{width:100%!important;height:auto!important;border-radius:8px!important}
+ .note{padding:14px 16px!important}
+}
+
+
+/* === REVIEW CTA FINAL ADJUSTMENT: larger copy, same malachite panel, deeper 3D button === */
+.review-cta{
+  background:linear-gradient(145deg,#087266 0%,#00483f 62%,#003b35 100%)!important;
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.28)!important;
+  border-radius:20px!important;
+  box-shadow:
+    inset 0 2px 4px rgba(255,255,255,.22),
+    inset 0 -3px 6px rgba(0,20,17,.22),
+    0 7px 0 #00372f,
+    0 14px 24px rgba(0,20,17,.32)!important;
+  padding:24px 28px!important;
+}
+.review-cta h3{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-size:clamp(22px,2.1vw,30px)!important;
+  line-height:1.15!important;font-weight:900!important;
+  margin:0 0 10px!important;
+}
+.review-cta p{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-size:clamp(17px,1.55vw,22px)!important;
+  line-height:1.35!important;font-weight:800!important;
+}
+.review-cta .btn{
+  background:linear-gradient(180deg,#ef6268 0%,#d42d38 24%,#a32028 60%,#74131c 100%)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+  border-radius:16px!important;
+  box-shadow:
+    inset 0 3px 4px rgba(255,255,255,.82),
+    inset 0 -4px 6px rgba(75,0,0,.42),
+    0 6px 0 #5b1017,
+    0 11px 18px rgba(0,0,0,.36)!important;
+  font-size:clamp(16px,1.3vw,19px)!important;
+  font-weight:900!important;
+  padding:16px 25px!important;
+  min-height:58px!important;
+}
+.review-cta .btn:hover{filter:brightness(1.07);transform:translateY(-2px)}
+.review-cta .btn:active{
+  transform:translateY(3px);
+  box-shadow:inset 0 3px 6px rgba(0,0,0,.3),0 2px 0 #5b1017!important;
+}
+@media(max-width:600px){
+  .review-cta{padding:18px 16px!important;border-radius:16px!important}
+  .review-cta h3{font-size:21px!important}
+  .review-cta p{font-size:16px!important}
+  .review-cta .btn{font-size:15px!important;padding:13px 18px!important;min-height:50px!important}
+}
+
+
+/* === 15 DEC CLIENT FIXES: map border, equipment symmetry, equal service cards === */
+
+/* Geography: pale frame was part of the image file; image is now cropped to the map artwork.
+   Keep the full cropped artwork responsive and never crop/stretch it in CSS. */
+.coverage-map{
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding:0!important;
+  margin:0 auto!important;
+  width:100%!important;
+  max-width:none!important;
+  overflow:visible!important;
+  line-height:0!important;
+}
+.coverage-map img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-width:none!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  border:0!important;
+  border-radius:12px!important;
+  box-shadow:none!important;
+}
+
+/* Equipment section: lift content, align both columns from the top, and keep the item grid balanced. */
+#equipment.section{padding-top:34px!important}
+#equipment .equipment{
+  align-items:start!important;
+  gap:30px!important;
+}
+#equipment .equipment-list{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-rows:minmax(88px,1fr)!important;
+  align-items:stretch!important;
+  gap:12px!important;
+  margin-top:20px!important;
+}
+#equipment .equipment-item-cabin{
+  min-width:0!important;
+  min-height:96px!important;
+  height:100%!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  padding:12px!important;
+}
+#equipment .equipment-item-cabin img{
+  width:68px!important;
+  height:68px!important;
+  flex:0 0 68px!important;
+  object-fit:cover!important;
+}
+#equipment .equipment-item-cabin div{
+  min-width:0!important;
+  overflow-wrap:anywhere!important;
+  font-size:clamp(12px,1vw,15px)!important;
+  line-height:1.28!important;
+}
+#equipment .equipment-item-cabin span{font-size:12px!important;line-height:1.25!important}
+
+/* Four service cards share one row height. Shorter descriptions give their existing photo
+   a little more vertical room instead of leaving a blank white tail below the copy. */
+#services .grid{
+  display:grid!important;
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  grid-auto-rows:1fr!important;
+}
+#services .grid>.card{grid-column:span 2!important}
+#services .grid>.card:nth-child(4){grid-column:2 / span 2!important}
+#services .grid>.card:nth-child(5){grid-column:4 / span 2!important}
+#services .card{
+  display:flex!important;
+  flex-direction:column!important;
+  height:100%!important;
+  min-width:0!important;
+}
+#services .card img{
+  flex:1 1 auto!important;
+  min-height:190px!important;
+  height:auto!important;
+  width:100%!important;
+  object-fit:cover!important;
+}
+#services .cardbody{
+  flex:0 0 auto!important;
+  min-height:0!important;
+  padding:18px!important;
+}
+#services .card h3{margin:0 0 8px!important}
+#services .card p{margin:0!important}
+
+@media(max-width:900px){
+  #services .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #services .grid>.card{grid-column:auto!important}
+  #services .grid>.card:nth-child(5){grid-column:1 / -1!important;width:calc(50% - 9px)!important;justify-self:center!important}
+}
+@media(max-width:600px){
+  #services .grid{grid-template-columns:1fr!important}
+  #services .grid>.card:nth-child(5){grid-column:auto!important;width:100%!important;justify-self:stretch!important}
+  #equipment.section{padding-top:28px!important}
+  #equipment .equipment{gap:16px!important}
+  #equipment .equipment-list{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-rows:minmax(94px,1fr)!important;
+    gap:9px!important;
+    margin-top:16px!important;
+  }
+  #equipment .equipment-item-cabin{
+    min-height:94px!important;
+    padding:9px!important;
+    gap:7px!important;
+  }
+  #equipment .equipment-item-cabin img{
+    width:54px!important;height:54px!important;flex-basis:54px!important;
+  }
+  #equipment .equipment-item-cabin div{font-size:11px!important;line-height:1.25!important}
+  #equipment .equipment-item-cabin span{font-size:10px!important}
+  #services .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  #services .card img{min-height:130px!important}
+  #services .cardbody{padding:12px!important}
+  #services .card h3{font-size:14px!important;line-height:1.2!important}
+  #services .card p{font-size:12px!important;line-height:1.35!important}
+  .coverage-map img{border-radius:8px!important}
+}
+
+
+/* === FINAL APPROVAL PASS: equipment section hierarchy and aligned service cards === */
+#equipment .equipment-wrap{
+  display:block!important;
+}
+#equipment .equipment-heading{
+  width:100%!important;
+  max-width:none!important;
+  margin:0 0 24px!important;
+}
+#equipment .equipment-heading .kicker{
+  margin:0 0 8px!important;
+}
+#equipment .equipment-heading h2{
+  width:100%!important;
+  max-width:none!important;
+  margin:0 0 10px!important;
+  font-size:clamp(34px,4vw,54px)!important;
+  line-height:1.05!important;
+}
+#equipment .equipment-heading .lead{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  font-size:clamp(16px,1.35vw,19px)!important;
+  line-height:1.45!important;
+}
+#equipment .equipment-layout{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)!important;
+  gap:24px!important;
+  align-items:stretch!important;
+}
+#equipment .equipment-list{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:repeat(3,minmax(112px,1fr))!important;
+  gap:12px!important;
+  margin:0!important;
+  align-content:stretch!important;
+}
+#equipment .equipment-item-cabin{
+  min-width:0!important;
+  min-height:112px!important;
+  height:100%!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:12px!important;
+  padding:12px!important;
+  background:#fff!important;
+  color:#111!important;
+}
+#equipment .equipment-item-cabin img{
+  width:68px!important;
+  height:68px!important;
+  min-width:68px!important;
+  flex:0 0 68px!important;
+  object-fit:cover!important;
+}
+#equipment .equipment-item-cabin div,
+#equipment .equipment-item-cabin span{
+  color:#111!important;
+  -webkit-text-fill-color:#111!important;
+  line-height:1.28!important;
+}
+#equipment .equipment-item-cabin div{
+  font-size:clamp(12px,1.05vw,15px)!important;
+  font-weight:900!important;
+}
+#equipment .equipment-item-cabin span{
+  font-size:clamp(10px,.9vw,12px)!important;
+  font-weight:700!important;
+}
+#equipment .equipment-photo{
+  width:100%!important;
+  height:100%!important;
+  min-height:360px!important;
+  align-self:stretch!important;
+  display:flex!important;
+}
+#equipment .equipment-photo img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:360px!important;
+  max-height:100%!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  border-radius:18px!important;
+}
+
+/* Four service cards share the same image row, white text panel start and card height. */
+#services .grid{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  grid-auto-rows:1fr!important;
+  gap:16px!important;
+}
+#services .card{
+  display:flex!important;
+  flex-direction:column!important;
+  height:100%!important;
+  min-width:0!important;
+  overflow:hidden!important;
+}
+#services .card>img{
+  display:block!important;
+  width:100%!important;
+  height:190px!important;
+  min-height:190px!important;
+  max-height:190px!important;
+  flex:0 0 190px!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+#services .cardbody{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  padding:16px 18px!important;
+}
+#services .card h3{margin:0 0 9px!important}
+#services .card p{margin:0!important}
+
+@media(max-width:900px){
+  #equipment .equipment-layout{
+    grid-template-columns:1fr!important;
+    gap:16px!important;
+  }
+  #equipment .equipment-photo{
+    min-height:0!important;
+    height:auto!important;
+  }
+  #equipment .equipment-photo img{
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    aspect-ratio:4/3!important;
+    object-fit:cover!important;
+  }
+  #services .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:600px){
+  #equipment .equipment-heading{margin-bottom:16px!important}
+  #equipment .equipment-heading h2{font-size:clamp(28px,8vw,38px)!important}
+  #equipment .equipment-list{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:repeat(3,minmax(96px,auto))!important;
+    gap:9px!important;
+  }
+  #equipment .equipment-item-cabin{
+    min-height:96px!important;
+    padding:8px!important;
+    gap:7px!important;
+  }
+  #equipment .equipment-item-cabin img{
+    width:48px!important;height:48px!important;min-width:48px!important;flex-basis:48px!important;
+  }
+  #equipment .equipment-item-cabin div{font-size:10px!important;line-height:1.2!important}
+  #equipment .equipment-item-cabin span{font-size:9px!important}
+  #equipment .equipment-photo img{aspect-ratio:4/3!important}
+  #services .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  #services .card>img{
+    height:132px!important;min-height:132px!important;max-height:132px!important;flex-basis:132px!important;
+  }
+  #services .cardbody{padding:11px!important}
+  #services .card h3{font-size:13px!important;line-height:1.2!important}
+  #services .card p{font-size:11px!important;line-height:1.3!important}
+}
+
+
+/* === REFINEMENT 16.12: compact equipment cards + full-width service facts === */
+#equipment .equipment-layout{
+  grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)!important;
+  gap:20px!important;
+  align-items:stretch!important;
+}
+#equipment .equipment-list{
+  grid-template-rows:repeat(3,minmax(0,148px))!important;
+  gap:10px!important;
+  align-content:start!important;
+}
+#equipment .equipment-item-cabin{
+  min-height:148px!important;
+  height:148px!important;
+  padding:10px!important;
+  gap:10px!important;
+  border-radius:16px!important;
+}
+#equipment .equipment-item-cabin img{
+  width:62px!important;
+  height:62px!important;
+  min-width:62px!important;
+  flex:0 0 62px!important;
+}
+#equipment .equipment-item-cabin div{
+  font-size:clamp(11px,.95vw,14px)!important;
+  line-height:1.24!important;
+}
+#equipment .equipment-item-cabin span{
+  font-size:clamp(10px,.82vw,12px)!important;
+  line-height:1.22!important;
+}
+#equipment .equipment-photo{
+  height:464px!important;
+  min-height:464px!important;
+  max-height:464px!important;
+  align-self:start!important;
+}
+#equipment .equipment-photo img{
+  height:464px!important;
+  min-height:464px!important;
+  max-height:464px!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+
+/* Three red information strips span the full width of the four service cards. */
+#services .facts{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:100%!important;
+  gap:12px!important;
+  margin-top:20px!important;
+  align-items:stretch!important;
+}
+#services .facts .pill{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:48px!important;
+  box-sizing:border-box!important;
+  padding:10px 14px!important;
+  text-align:center!important;
+  white-space:normal!important;
+  line-height:1.25!important;
+}
+
+/* Responsive compact proportions */
+@media(max-width:900px){
+  #equipment .equipment-list{
+    grid-template-rows:repeat(3,minmax(0,132px))!important;
+  }
+  #equipment .equipment-item-cabin{
+    height:132px!important;
+    min-height:132px!important;
+  }
+  #equipment .equipment-photo,
+  #equipment .equipment-photo img{
+    height:408px!important;
+    min-height:408px!important;
+    max-height:408px!important;
+  }
+}
+@media(max-width:600px){
+  #equipment .equipment-layout{
+    grid-template-columns:1fr!important;
+    gap:14px!important;
+  }
+  #equipment .equipment-list{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:repeat(3,minmax(0,104px))!important;
+    gap:8px!important;
+  }
+  #equipment .equipment-item-cabin{
+    height:104px!important;
+    min-height:104px!important;
+    padding:7px!important;
+    gap:7px!important;
+    border-radius:12px!important;
+  }
+  #equipment .equipment-item-cabin img{
+    width:48px!important;
+    height:48px!important;
+    min-width:48px!important;
+    flex-basis:48px!important;
+  }
+  #equipment .equipment-item-cabin div{
+    font-size:9.5px!important;
+    line-height:1.18!important;
+  }
+  #equipment .equipment-item-cabin span{
+    font-size:8.5px!important;
+    line-height:1.16!important;
+  }
+  #equipment .equipment-photo,
+  #equipment .equipment-photo img{
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+  }
+  #equipment .equipment-photo img{
+    aspect-ratio:4/3!important;
+    object-fit:cover!important;
+  }
+  #services .facts{
+    grid-template-columns:1fr!important;
+    gap:8px!important;
+    margin-top:14px!important;
+  }
+  #services .facts .pill{
+    min-height:42px!important;
+    padding:9px 12px!important;
+    font-size:11px!important;
+  }
+}
+
+
+/* Added service card: keep the same card size and style, centered on the second row. */
+@media(min-width:901px){
+  #services .grid>.card:last-child{grid-column:2}
+}
+
+
+/* FINAL APPROVED SERVICES GRID: desktop 3 + 2 centered; tablet/mobile 2 columns. */
+#services .grid{
+  display:grid!important;
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;
+  grid-auto-rows:1fr!important;
+  align-items:stretch!important;
+  gap:16px!important;
+}
+#services .grid>.card{
+  grid-column:span 2!important;
+  width:auto!important;
+  min-width:0!important;
+  justify-self:stretch!important;
+}
+#services .grid>.card:nth-child(4){
+  grid-column:2 / span 2!important;
+}
+#services .grid>.card:nth-child(5){
+  grid-column:4 / span 2!important;
+}
+@media(max-width:900px){
+  #services .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:12px!important;
+  }
+  #services .grid>.card{
+    grid-column:auto!important;
+    width:auto!important;
+  }
+  #services .grid>.card:nth-child(5){
+    grid-column:1 / -1!important;
+    width:calc((100% - 12px)/2)!important;
+    justify-self:center!important;
+  }
+}
+@media(max-width:600px){
+  #services .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;
+  }
+  #services .grid>.card:nth-child(5){
+    grid-column:1 / -1!important;
+    width:calc((100% - 10px)/2)!important;
+    justify-self:center!important;
+  }
+}
+
 </style>
 </head>
 <body id="top">
 <header class="topbar"><div class="wrap nav">
-  <a class="brand" href="#top">ЭВАКУАТОР АНИКИНПРО</a>
+  <a class="brand" href="#top">Эвакуатор АникинПРО</a>
   <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobileNav">Меню <span aria-hidden="true">☰</span></button><nav class="navlinks" id="mobileNav"><a href="#services">Услуги</a><a href="#equipment">Оборудование</a><a href="#work">Наша работа</a><a href="#price">Стоимость</a><a href="#reviews">Отзывы</a></nav>
   <div class="navright"><a class="phone" href="tel:+79184326727">+7 918 432-67-27</a><a class="maxlink" href="https://max.ru/u/f9LHodD0cOKF-8W7nI6inoknuLYe8nTBc9HiIYf1LjqdWF8iLoh43YllRiE" target="_blank" rel="noopener">Написать в MAX</a></div>
 </div></header>
 <main id="top">
 <section class="hero">
-<img class="heroimg" src="assets/hero.webp" alt="Белый эвакуатор с красной платформой АникинПРО">
+<img class="heroimg" src="assets/hero-approved.webp" alt="Утверждённая шапка: круглосуточная помощь на дороге, Эвакуатор АникинПРО, вызов и телефон">
+<div class="hero-hotspots" aria-label="Кнопки вызова эвакуатора">
+  <a class="hero-hotspot hero-hotspot-call" href="tel:+79184326727" aria-label="Вызвать эвакуатор по телефону +7 918 432-67-27" title="Вызвать эвакуатор"></a>
+  <a class="hero-hotspot hero-hotspot-phone" href="tel:+79184326727" aria-label="Позвонить по номеру +7 918 432-67-27" title="Позвонить"></a>
+</div>
 <div class="wrap"><div class="heropanel">
 <div class="eyebrow">Круглосуточная помощь на дороге</div>
 <h1>Эвакуатор<br>АникинПРО</h1>
@@ -348,12 +1226,17 @@ p,.lead,.card p,.step p,.note,.pricecard span{color:#263d30}
 <article class="card"><img src="assets/photo_53.jpg" alt="Перевозка мотоцикла на эвакуаторе"><div class="cardbody"><h3>Перевозка мототехники</h3><p>Мотоцикл на платформе. Другие виды техники — по предварительному согласованию.</p></div></article>
 <article class="card"><img src="assets/photo_39.jpg" alt="Эвакуатор и заездные аппарели для погрузки автомобиля"><div class="cardbody"><h3>Помощь при погрузке</h3><p>Оборудование для перемещения и погрузки автомобиля.</p></div></article>
 <article class="card"><img src="assets/photo_60.jpg" alt="Помощь с колесом автомобиля с использованием домкрата"><div class="cardbody"><h3>Помощь на дороге</h3><p>Запуск аккумулятора и подкачка шин.</p></div></article>
+<article class="card"><img src="assets/ev-charging-roadside.webp" alt="Мобильная подзарядка электромобиля на платформе эвакуатора"><div class="cardbody"><h3>Подзарядка электромобилей</h3><p>Помогаем зарядить электромобиль в дороге. Два вида зарядных устройств — для китайских и европейских автомобилей.</p></div></article>
 </div><div class="facts"><span class="pill">24/7 без выходных</span><span class="pill">До 3 тонн</span><span class="pill">Краснодарский край и вся Россия</span></div>
 </div></section>
 
-<section class="section" id="equipment"><div class="wrap equipment">
-<div class="equipment-photo"><img src="assets/dollies.jpg" alt="Подкаты для эвакуации"></div>
-<div><div class="kicker">Оснащение эвакуатора</div><h2>Техника, готовая к работе</h2><p class="lead">Оборудование помогает справляться с разными дорожными ситуациями.</p>
+<section class="section" id="equipment"><div class="wrap equipment-wrap">
+<div class="equipment-heading">
+<div class="kicker">Оснащение эвакуатора</div>
+<h2>Техника, готовая к работе</h2>
+<p class="lead">Оборудование помогает справляться с разными дорожными ситуациями.</p>
+</div>
+<div class="equipment-layout">
 <div class="equipment-list">
 <div class="equipment-item equipment-item-cabin"><img src="assets/equipment_winch.jpg" alt="Фирменная лебёдка Рунва"><div>Лебёдка фирменная Рунва на 6,5 тонн</div></div>
 <div class="equipment-item equipment-item-cabin"><img src="assets/equipment_jack_dollies.jpg" alt="Подкаты и гидравлический домкрат"><div>4 подката<span>Для перемещения автомобиля</span></div></div>
@@ -361,7 +1244,11 @@ p,.lead,.card p,.step p,.note,.pricecard span{color:#263d30}
 <div class="equipment-item equipment-item-cabin"><img src="assets/equipment_compressor.jpg" alt="Компрессор для подкачки колёс"><div>Компрессор<span>Шланг 8 метров</span></div></div>
 <div class="equipment-item equipment-item-cabin"><img src="assets/equipment_jumpstart.jpg" alt="Пусковое устройство и провода"><div>Помощь при запуске двигателя<span>Пусковое устройство и провода</span></div></div>
 <div class="equipment-item equipment-item-cabin"><img src="assets/cabin-comfort.webp" alt="Вид из тёплой кабины эвакуатора"><div>Тёплая кабина<span>Комфорт в дороге</span></div></div>
-</div></div></div></section>
+<div class="equipment-item equipment-item-cabin"><img src="assets/generator-equipment.webp" alt="Генератор для мобильной подзарядки электромобилей"><div>Генератор<span>Для выездной подзарядки</span></div></div>
+<div class="equipment-item equipment-item-cabin"><img src="assets/ev-charger-equipment.webp" alt="Мобильное зарядное устройство для электромобилей"><div>Два вида зарядных устройств<span>Для китайских и европейских электромобилей</span></div></div>
+</div>
+<div class="equipment-photo"><img src="assets/dollies.jpg" alt="Оборудование для перемещения автомобиля"></div>
+</div></div></section>
 <section class="section soft" id="geography"><div class="wrap">
 <div class="coverage-map"><img src="assets/coverage-russia-map.png" alt="География выезда эвакуатора АникинПРО: Краснодарский край и междугородние перевозки по России"></div>
 <div class="sectionhead" style="margin:46px 0 0"><div class="kicker">Всего 4 шага</div><h2>Как мы работаем</h2></div>
@@ -407,7 +1294,7 @@ p,.lead,.card p,.step p,.note,.pricecard span{color:#263d30}
 <article class="review-card"><div class="review-head"><img src="assets/review_ssb.webp" alt=""><div>SSB PC<div class="stars">★★★★★</div></div></div><p>Всё прошло отлично! Приятное общение, ответственное отношение к работе. Автомобиль доставили без проблем. Рекомендую!</p></article>
 <article class="review-card"><div class="review-head"><img src="assets/review_aleksandr2.webp" alt=""><div>Aleksandr<div class="stars">★★★★★</div></div></div><p>Серьёзный и ответственный специалист. Всё прошло успешно, остался доволен услугой. Смело рекомендую!</p></article>
 </div>
-<div class="review-cta"><div><h3>Есть опыт работы с нами?</h3><p>Оставьте отзыв — ваше мнение важно для нас.</p></div><a class="btn" href="https://yandex.ru/maps/-/CXTyeNzP" target="_blank" rel="noopener noreferrer">Оставить отзыв</a></div>
+<div class="review-cta"><div><h3>Есть опыт работы с нами?</h3><p>Оставьте отзыв — ваше мнение важно для нас.</p></div><a class="btn" href="https://yandex.ru/maps/org/206850991533/reviews?reviews%5BpublicId%5D=t6mcybacz30jydgvqj34q0ew1r&si=kcvrh6kwj41nq0dwaqu8eqr6mw&utm_source=review" target="_blank" rel="noopener noreferrer">Оставить отзыв</a></div>
 </div>
 </div></section>
 
@@ -416,7 +1303,7 @@ p,.lead,.card p,.step p,.note,.pricecard span{color:#263d30}
 <div><a class="contactphone" href="tel:+79184326727">+7 918 432-67-27</a><div class="actions" style="margin-top:14px"><a class="btn" style="background:#fff;color:var(--green)" href="tel:+79184326727">Позвонить</a><a class="btn" style="background:#426b50" href="https://max.ru/u/f9LHodD0cOKF-8W7nI6inoknuLYe8nTBc9HiIYf1LjqdWF8iLoh43YllRiE" target="_blank" rel="noopener">Написать в MAX</a></div></div>
 </div></section>
 </main>
-<footer class="footer"><div class="wrap footrow"><strong>ЭВАКУАТОР АНИКИНПРО</strong><span>+7 918 432-67-27</span><span>Краснодарский край и вся Россия</span><span>© 2026</span></div></footer>
+<footer class="footer"><div class="wrap footrow"><strong>Эвакуатор АникинПРО</strong><span>+7 918 432-67-27</span><span>Краснодарский край и вся Россия</span><span>© 2026</span></div></footer>
 <div class="mobilebar"><a href="tel:+79184326727">Позвонить</a><a href="https://max.ru/u/f9LHodD0cOKF-8W7nI6inoknuLYe8nTBc9HiIYf1LjqdWF8iLoh43YllRiE" target="_blank" rel="noopener">MAX</a></div>
 
 <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Уведомление об использовании cookie" aria-live="polite" hidden>
