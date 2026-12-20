@@ -1325,6 +1325,52 @@ p,.lead,.card p,.step p,.note,.pricecard span,.equipment-item-cabin span{
   }
 }
 
+
+/* Client-approved typography refinements — only the requested elements */
+#equipment .equipment-item-cabin div{
+  font-size:clamp(15.5px,1.12vw,16px)!important;
+}
+#equipment .equipment-item-cabin span{
+  font-size:clamp(12.5px,.9vw,13px)!important;
+}
+.contact .contact-heading{
+  letter-spacing:.025em!important;
+  line-height:1.16!important;
+}
+.contact .contact-heading .contact-heading-first{
+  letter-spacing:.09em!important;
+  display:inline-block;
+}
+.contact .contactphone{
+  font-size:clamp(25px,2.7vw,37px)!important;
+  letter-spacing:.55px!important;
+}
+.contact .contactphone .phone-one{
+  display:inline-block!important;
+  margin-right:.14em!important;
+}
+@media(max-width:600px){
+  #equipment .equipment-item-cabin div{
+    font-size:10.5px!important;
+    line-height:1.22!important;
+  }
+  #equipment .equipment-item-cabin span{
+    font-size:9.5px!important;
+    line-height:1.2!important;
+  }
+  .contact .contact-heading{
+    letter-spacing:.02em!important;
+    line-height:1.18!important;
+  }
+  .contact .contact-heading .contact-heading-first{
+    letter-spacing:.085em!important;
+  }
+  .contact .contactphone{
+    font-size:clamp(23px,6.2vw,29px)!important;
+    letter-spacing:.65px!important;
+  }
+}
+
 </style>
 </head>
 <body id="top">
@@ -1428,8 +1474,8 @@ p,.lead,.card p,.step p,.note,.pricecard span,.equipment-item-cabin span{
 </div></section>
 
 <section class="contact" id="contacts"><div class="wrap contactrow">
-<div><div class="kicker" style="color:#c6dfa0">Связь 24/7</div><h2>Нужна помощь? Звоните — мы на связи!</h2><p>Краснодарский край и вся Россия · Без выходных</p></div>
-<div><a class="contactphone" href="tel:+79184326727">+7 918 432-67-27</a><div class="actions" style="margin-top:14px"><a class="btn" style="background:#fff;color:var(--green)" href="tel:+79184326727">Позвонить</a><a class="btn" style="background:#426b50" href="https://max.ru/u/f9LHodD0cOKF-8W7nI6inoknuLYe8nTBc9HiIYf1LjqdWF8iLoh43YllRiE" target="_blank" rel="noopener">Написать в MAX</a></div></div>
+<div><div class="kicker" style="color:#c6dfa0">Связь 24/7</div><h2 class="contact-heading"><span class="contact-heading-first">Нужна</span> помощь? Звоните — мы на связи!</h2><p>Краснодарский край и вся Россия · Без выходных</p></div>
+<div><a class="contactphone" href="tel:+79184326727">+7 9<span class="phone-one">1</span>8 432-67-27</a><div class="actions" style="margin-top:14px"><a class="btn" style="background:#fff;color:var(--green)" href="tel:+79184326727">Позвонить</a><a class="btn" style="background:#426b50" href="https://max.ru/u/f9LHodD0cOKF-8W7nI6inoknuLYe8nTBc9HiIYf1LjqdWF8iLoh43YllRiE" target="_blank" rel="noopener">Написать в MAX</a></div></div>
 </div></section>
 </main>
 <footer class="footer"><div class="wrap footrow"><strong>Эвакуатор АникинПРО</strong><span>+7 918 432-67-27</span><span>Краснодарский край и вся Россия</span><span>© 2026</span></div></footer>
